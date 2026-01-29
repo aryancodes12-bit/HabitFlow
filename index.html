@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker - Build Better Habits Daily</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button id="themeBtn" class="theme-btn" aria-label="Toggle dark mode">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">✓</span>
+                    HabitFlow
+                </h1>
+                <p class="tagline">Build better habits, one day at a time</p>
+            </div>
+            <button id="addHabitBtn" class="btn btn-primary">+ Add Habit</button>
+        </header>
+
+        <!-- Today's Progress -->
+        <section class="progress-section">
+            <div class="progress-header">
+                <h2>Today's Progress</h2>
+                <p class="date" id="todayDate">Today</p>
+            </div>
+            <div class="progress-container">
+                <div class="progress-circle">
+                    <svg viewBox="0 0 100 100" class="progress-ring">
+                        <circle cx="50" cy="50" r="45" class="progress-ring-circle"/>
+                    </svg>
+                    <div class="progress-text">
+                        <span class="progress-percent" id="progressPercent">0%</span>
+                        <span class="progress-label">Complete</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-stats">
+                <div class="stat">
+                    <span class="stat-number" id="completedCount">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="totalCount">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habits List -->
+        <section class="habits-section">
+            <h2 class="section-title">Today's Habits</h2>
+            <div class="habits-list" id="habitsList">
+                <!-- Habits will be dynamically added here -->
+            </div>
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">✨</div>
+                <p>No habits yet. Add one to get started!</p>
+            </div>
+        </section>
+
+        <!-- Weekly Stats -->
+        <section class="stats-section">
+            <h2 class="section-title">Weekly Completion</h2>
+            <div class="week-chart">
+                <div class="day-chart" id="chartContainer">
+                    <!-- Chart bars will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Habit Modal -->
+    <div class="modal" id="habitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Habit</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="habitForm" class="modal-form">
+                <div class="form-group">
+                    <label for="habitName">Habit Name</label>
+                    <input type="text" id="habitName" placeholder="e.g., Morning Run, Read, Meditate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="habitColor">Habit Color</label>
+                    <div class="color-picker">
+                        <button type="button" class="color-btn" style="background-color: #FF6B6B;" data-color="#FF6B6B" aria-label="Red"></button>
+                        <button type="button" class="color-btn" style="background-color: #4ECDC4;" data-color="#4ECDC4" aria-label="Teal"></button>
+                        <button type="button" class="color-btn" style="background-color: #45B7D1;" data-color="#45B7D1" aria-label="Blue"></button>
+                        <button type="button" class="color-btn" style="background-color: #FFA502;" data-color="#FFA502" aria-label="Orange"></button>
+                        <button type="button" class="color-btn" style="background-color: #9B59B6;" data-color="#9B59B6" aria-label="Purple"></button>
+                        <button type="button" class="color-btn" style="background-color: #2ECC71;" data-color="#2ECC71" aria-label="Green"></button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="habitTime">Reminder Time (Optional)</label>
+                    <input type="time" id="habitTime">
+                </div>
+
+                <div class="form-group">
+                    <label for="habitIcon">Icon (Optional)</label>
+                    <div class="icon-picker">
+                        <button type="button" class="icon-btn" data-icon="🏃" aria-label="Running">🏃</button>
+                        <button type="button" class="icon-btn" data-icon="📚" aria-label="Reading">📚</button>
+                        <button type="button" class="icon-btn" data-icon="🧘" aria-label="Meditation">🧘</button>
+                        <button type="button" class="icon-btn" data-icon="💪" aria-label="Fitness">💪</button>
+                        <button type="button" class="icon-btn" data-icon="🍎" aria-label="Healthy">🍎</button>
+                        <button type="button" class="icon-btn" data-icon="💻" aria-label="Work">💻</button>
+                        <button type="button" class="icon-btn" data-icon="🎯" aria-label="Target">🎯</button>
+                        <button type="button" class="icon-btn" data-icon="📝" aria-label="Writing">📝</button>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Habit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Habit</h2>
+                <button class="close-btn" id="closeEditModal">&times;</button>
+            </div>
+            <form id="editForm" class="modal-form">
+                <div class="form-group">
+                    <label for="editHabitName">Habit Name</label>
+                    <input type="text" id="editHabitName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Habit Color</label>
+                    <div class="color-picker">
+                        <button type="button" class="color-btn" style="background-color: #FF6B6B;" data-color="#FF6B6B" aria-label="Red"></button>
+                        <button type="button" class="color-btn" style="background-color: #4ECDC4;" data-color="#4ECDC4" aria-label="Teal"></button>
+                        <button type="button" class="color-btn" style="background-color: #45B7D1;" data-color="#45B7D1" aria-label="Blue"></button>
+                        <button type="button" class="color-btn" style="background-color: #FFA502;" data-color="#FFA502" aria-label="Orange"></button>
+                        <button type="button" class="color-btn" style="background-color: #9B59B6;" data-color="#9B59B6" aria-label="Purple"></button>
+                        <button type="button" class="color-btn" style="background-color: #2ECC71;" data-color="#2ECC71" aria-label="Green"></button>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
